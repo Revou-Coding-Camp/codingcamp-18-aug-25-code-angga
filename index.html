@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="card">
+        <h1 class="title">Todo List</h1>
+
+        <!-- Form -->
+        <form id="todoForm" class="form" autocomplete="off">
+          <div class="field">
+            <input
+              type="text"
+              id="taskInput"
+              placeholder="Add a todo..."
+              maxlength="120"
+              aria-label="Task"
+            />
+            <small id="taskError" class="error hidden"
+              >Task tidak boleh kosong.</small
+            >
+          </div>
+
+          <div class="field">
+            <input type="date" id="dateInput" aria-label="Due date" />
+            <small id="dateError" class="error hidden"
+              >Pilih tanggal yang valid.</small
+            >
+          </div>
+
+          <button type="submit" class="btn add" title="Tambah">+</button>
+        </form>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="filter-wrap">
+            <label for="filterSelect" class="filter-label">Filter</label>
+            <select id="filterSelect" class="select">
+              <option value="all">All</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+            <button id="applyFilterBtn" class="btn ghost">FILTER</button>
+          </div>
+
+          <button id="clearAllBtn" class="btn danger">DELETE ALL</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrap">
+          <table class="table" aria-label="Daftar tugas">
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="todoBody">
+              <tr class="empty">
+                <td colspan="4">No task found</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
